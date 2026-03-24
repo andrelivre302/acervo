@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acervo Digital da Procuradoria-Geral do Estado</title>
+    <meta name="description" content="Acervo digital institucional da PGE para consulta pública de atos normativos.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Institucional -->
+    <header class="main-header">
+        <div class="container header-container">
+            <div class="logo-area">
+                <!-- Placeholder para a Logo -->
+                <div class="logo-placeholder">
+                    <h2><i class="fa-solid fa-scale-balanced"></i> PGE</h2>
+                    <span>PROCURADORIA-GERAL<br>DO ESTADO</span>
+                </div>
+            </div>
+            
+
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero-banner">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Acervo da Procuradoria-Geral</h1>
+                <p>Bem-vindo ao acervo digital da Procuradoria-Geral do Estado. Aqui você encontra atos normativos e documentos institucionais relacionados à atuação da PGE.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Breadcrumbs -->
+    <div class="breadcrumbs-area">
+        <div class="container">
+            <ul class="breadcrumbs">
+                <li><a href="#"><i class="fa-solid fa-house"></i> Início</a></li>
+                <li class="separator"><i class="fa-solid fa-chevron-right"></i></li>
+                <li class="active">Acervo</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content container">
+        
+        <!-- Left Sidebar: Filters -->
+        <aside class="sidebar-filters">
+            <div class="filters-header">
+                <h3><i class="fa-solid fa-filter"></i> Filtros</h3>
+            </div>
+            
+            <form id="filters-form" class="filters-form">
+                
+                <div class="filter-group">
+                    <label for="filter-type">Tipo de documento</label>
+                    <div class="select-wrapper">
+                        <select id="filter-type">
+                            <option value="">Todos os tipos</option>
+                            <!-- Options will be populated by JS -->
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-subject">Assunto</label>
+                    <div class="select-wrapper">
+                        <select id="filter-subject">
+                            <option value="">Todos os assuntos</option>
+                            <!-- Options will be populated by JS -->
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-organ">Órgão emitente</label>
+                    <div class="select-wrapper">
+                        <select id="filter-organ">
+                            <option value="">Todos os órgãos</option>
+                            <!-- Options will be populated by JS -->
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filter-year">Ano</label>
+                    <input type="number" id="filter-year" placeholder="Ex.: 2024" min="1900" max="2100">
+                </div>
+
+                <div class="filter-group">
+                    <label>Período</label>
+                    <div class="date-inputs">
+                        <div class="input-with-icon">
+                            <input type="date" id="filter-date-start" aria-label="Data inicial">
+                        </div>
+                        <div class="input-with-icon">
+                            <input type="date" id="filter-date-end" aria-label="Data final">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="button" id="btn-clear-filters" class="btn-text">Limpar filtros</button>
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-magnifying-glass"></i> Aplicar filtros</button>
+                </div>
+            </form>
+        </aside>
+
+        <!-- Right Column: List -->
+        <section class="results-area">
+            
+            <!-- Search Bar inside Results -->
+            <div class="main-search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="main-search-input" placeholder="Buscar por palavra-chave, número ou ementa...">
+            </div>
+
+            <!-- Results Header: Count & Sort -->
+            <div class="results-header">
+                <div class="results-count">
+                    <span id="results-number">0</span> documentos encontrados
+                </div>
+                <div class="sort-by">
+                    <label for="sort-select">Ordenar por:</label>
+                    <div class="select-wrapper">
+                        <select id="sort-select">
+                            <option value="recent">Mais recentes</option>
+                            <option value="oldest">Mais antigos</option>
+                            <option value="alpha">Ordem alfabética</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table/List Header -->
+            <div class="list-header">
+                <div class="col-title">Título</div>
+                <div class="col-type">Tipo</div>
+                <div class="col-organ">Órgão</div>
+                <div class="col-date">Data</div>
+                <div class="col-actions">Ações</div>
+            </div>
+
+            <!-- List Container -->
+            <div id="document-list" class="document-list">
+                <!-- Items will be generated by JavaScript -->
+                <div class="loading-state">Carregando acervo...</div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination-area">
+                <ul id="pagination" class="pagination">
+                    <!-- Pagination generated by JS -->
+                </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container footer-top">
+            
+            <div class="footer-brand">
+                <div class="logo-placeholder-footer">
+                    <h2><i class="fa-solid fa-scale-balanced"></i> PGE</h2>
+                    <span>PROCURADORIA-GERAL<br>DO ESTADO</span>
+                </div>
+                <p>Defendendo os interesses do Estado e da sociedade com excelência técnica, ética e compromisso público.</p>
+            </div>
+
+
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
